@@ -19,7 +19,7 @@ description: Resolve a conflicted yarn.lock during a vue-dts merge or rebase whi
    according to the actual dependency change.
 
    ```sh
-   git restore --source=HEAD --worktree -- yarn.lock
+   git restore --source=HEAD --worktree -- yarn.lock &&
    yarn install
    ```
 
@@ -31,13 +31,15 @@ description: Resolve a conflicted yarn.lock during a vue-dts merge or rebase whi
    install without further lockfile edits, then stage the regenerated file.
 
    ```sh
-   yarn install --immutable
-   git add -- yarn.lock
-   git diff --cached --check
-   git diff --cached -- package.json yarn.lock
+   yarn install --immutable &&
+   git add -- yarn.lock &&
+   git diff --cached --check &&
+   git diff --cached -- package.json yarn.lock &&
    git status --short
    ```
 
-Check for unrelated version churn and any remaining unmerged paths.
+If either install fails, leave `yarn.lock` unmerged, correct the cause and
+repeat the failed check before staging. Check for unrelated version churn
+and any remaining unmerged paths.
 Continue the merge or rebase only within the requested task. For ordinary
 dependency updates, follow the [commit workflow](../commit-workflow/SKILL.md).

@@ -31,10 +31,10 @@ Use a clean checkout for release artifacts. TypeScript can leave stale files
 in `dist/` after a source file moves.
 
 ```sh
-yarn install --immutable
-yarn lint
-yarn test
-yarn pack --out vue-dts.tgz
+yarn install --immutable &&
+yarn lint &&
+yarn test &&
+yarn pack --out vue-dts.tgz &&
 tar -tzf vue-dts.tgz
 ```
 

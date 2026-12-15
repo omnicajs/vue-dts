@@ -10,7 +10,7 @@ configured percentage target. From the repository root, build and collect
 a baseline with the same Node.js version you will use for the final run.
 
 ```sh
-yarn build
+yarn build &&
 node --test --experimental-test-coverage --test-coverage-include='dist/*.js' tests/*.test.mjs
 ```
 
