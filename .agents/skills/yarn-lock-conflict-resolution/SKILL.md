@@ -16,18 +16,21 @@ description: Resolve a conflicted yarn.lock during a vue-dts merge or rebase whi
    starting point. In a merge this is the checked-out branch. During a
    rebase it includes the new base and commits already replayed. Recheck
    this choice at each conflict. Handle deletions or a missing baseline
-   according to the actual dependency change.
+   according to the actual dependency change. Allow lockfile edits only for
+   this regeneration command, even when Yarn defaults to immutable installs
+   in CI.
 
    ```sh
    git restore --source=HEAD --worktree -- yarn.lock &&
-   yarn install
+   YARN_ENABLE_IMMUTABLE_INSTALLS=false yarn install
    ```
 
 4. Review the regenerated resolutions against both sides. A manifest can
    allow multiple versions, so a plain install can lose an intentional
    lockfile-only update. Reapply the intended targeted update with Yarn
    if needed. Avoid a blanket upgrade or manual edits to generated entries.
-5. Stage any resolved manifest changes deliberately. Verify that Yarn can
+5. Check `git diff -- package.json` for edits Yarn made during regeneration.
+   Stage intended manifest changes before validating. Verify that Yarn can
    install without further lockfile edits, then stage the regenerated file.
 
    ```sh

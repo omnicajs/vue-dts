@@ -51,13 +51,18 @@ the old and new option names in the footer.
 1. Run focused checks before each commit. Use the
    [contributor checklist](../../../CONTRIBUTING.md#local-development)
    for the full pull request checks.
-2. Stage only intended paths or hunks. Check `git diff --cached --check`
-   and read `git diff --cached`. If unrelated work was already staged, keep
-   its index state intact. For disjoint, fully intended files, use
-   `git commit --only -m "..." -- <paths>`. This includes all working-tree
-   changes to those paths, so avoid it for partially staged files.
-3. If the index contains only the intended changes, use
-   `git commit -m "..."` instead of a path-limited commit. Run commands
-   that modify Git state sequentially. Leave existing history intact unless a
-   rewrite was requested.
+2. Stage only the intended paths or hunks. Preserve unrelated staged work.
+   Choose the check that matches what Git will record.
+
+   - **Index only.** If the index contains exactly the intended changes,
+     review `git diff --cached`, run `git diff --cached --check` and commit
+     with `git commit -m "..."` once the check passes.
+   - **Selected whole files.** If unrelated paths are already staged, review
+     `git diff HEAD -- <paths>` and run `git diff --check HEAD -- <paths>`.
+     Only after both checks, use `git commit --only -m "..." -- <paths>`.
+     This records the full working-tree content of those files. Stage new
+     files first so they appear in the diff. Avoid this form when selected
+     files contain hunks that must stay out of the commit.
+3. Run commands that modify Git state sequentially. Leave existing history
+   intact unless a rewrite was requested.
 4. Verify `git show -1 --stat` and `git status --short` before the next group.
