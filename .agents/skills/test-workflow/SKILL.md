@@ -1,19 +1,48 @@
 ---
 name: test-workflow
-description: Design regression tests for vue-dts transformations, CLI behavior and generated Vue types. Choose between a small Node.js test and a strict TypeScript consumer fixture.
+description: Design vue-dts tests from the public API. Choose a package check, an exported function test, a CLI scenario or a strict TypeScript consumer fixture.
 ---
 
 # Test workflow
 
-Identify a concrete consumer expression, module import or CLI invocation
-that currently fails or incorrectly succeeds. Reproduce it before the fix.
+## Start from the public API
 
-## Choose a test boundary
+Before choosing a test file, describe the scenario from the consumer's
+perspective. Who uses the library, through which public entry point, with
+what input? What observable result would change if a regression shipped?
+Reproduce that behavior before the fix.
 
-- For a local transformation, add a minimal declaration to
-  [component.test.mjs](../../../tests/component.test.mjs). Check the relevant
-  invariant, such as a preserved generic signature or an untouched string
-  literal next to a rewritten module specifier.
+There are two consumers to consider.
+
+- **A library author** installs the package, invokes `vue-dts` or calls a
+  root export such as `generate`. Check [package.json](../../../package.json)
+  for entry points, [the README](../../../README.md) for supported usage
+  and [the root module](../../../src/index.ts) for exported functions and
+  types. Observable results include emitted paths, return values, diagnostics
+  and exit status.
+- **An application developer** imports the generated library declarations.
+  Check which imports resolve and which expressions TypeScript accepts or
+  rejects. For example, the fixture's `Editor` accepts a string or number
+  in a `change` event and rejects a boolean.
+
+A refactor that preserves these behaviors should keep the tests green.
+If the proposed test names a private helper, AST traversal step, temporary
+directory or compiler-generated identifier, restate it as a consumer
+scenario. For instance, check that `editor.focus()` works and the private
+ref is absent from `EditorExposed`. Avoid assertions about how many helper
+nodes were removed. Keep private helpers private.
+
+## Choose the smallest reliable check
+
+- For package metadata, validate the manifest and inspect the archive.
+  For entry point resolution, [install the archive](../local-verification/SKILL.md)
+  and use the package name or installed binary. A relative import from
+  `dist/` bypasses package exports.
+- For a transformation exposed by `componentDeclaration` or
+  `rewriteDeclaration`, use the root module in
+  [component.test.mjs](../../../tests/component.test.mjs). A focused test
+  can show that a module specifier changes while an identical string
+  literal type keeps its value.
 - For inference, module resolution or compiler output, use
   [integration.test.mjs](../../../tests/integration.test.mjs). Add a small
   SFC or type to `tests/fixture/src/` and consume the emitted files from
@@ -23,7 +52,22 @@ that currently fails or incorrectly succeeds. Reproduce it before the fix.
   helper `run` expects success, so capture the process result separately
   for expected failures.
 
-## Protect the consumer contract
+## Check the generated API
+
+For example, exercise the fixture through its generated entry point.
+
+```ts
+import type { Editor } from './types'
+
+declare const editor: InstanceType<typeof Editor>
+editor.$emit('change', 'ok')
+editor.$emit('change', 42)
+// @ts-expect-error A boolean is outside the declared payload type.
+editor.$emit('change', true)
+```
+
+The positive calls catch a missing or narrowed event. The negative call
+catches an event widened to accept any payload.
 
 1. Keep the fixture source removal before consumer checks. Otherwise an
    unresolved alias can accidentally resolve into the original project.
