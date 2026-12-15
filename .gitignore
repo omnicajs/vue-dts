@@ -1,0 +1,10 @@
+node_modules/
+/dist/
+.yarn/
+*.tsbuildinfo
+*.tgz
+coverage/
+*.log
+.DS_Store
+/tests/.tmp-*/
+.vue-dts-*/

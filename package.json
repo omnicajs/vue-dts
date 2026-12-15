@@ -1,0 +1,59 @@
+{
+  "name": "@omnicajs/vue-dts",
+  "version": "0.1.0",
+  "description": "Portable TypeScript declarations for Vue 3 component libraries",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "vue",
+    "typescript",
+    "declarations",
+    "vue-tsc",
+    "sfc"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/omnicajs/vue-dts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/omnicajs/vue-dts/issues"
+  },
+  "homepage": "https://github.com/omnicajs/vue-dts#readme",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": "./dist/cli.js",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "packageManager": "yarn@4.12.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.json && node --test tests/*.test.mjs",
+    "lint": "eslint src tests",
+    "prepack": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "typescript": ">=5.9 <6",
+    "vue": "^3.5.0"
+  },
+  "dependencies": {
+    "vue-tsc": "3.2.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^22.15.0",
+    "eslint": "^9.39.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.46.0",
+    "vue": "3.5.44"
+  }
+}
