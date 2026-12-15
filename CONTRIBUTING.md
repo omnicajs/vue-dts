@@ -29,8 +29,16 @@ with TypeScript in strict mode. One explicitly imports the optional globals.
    on a snapshot of compiler formatting.
 3. For compiler upgrades, verify the Vue constructor parameter positions, slot
    wrappers and generic signatures against the emitted declarations.
-4. Run the checks above. Use focused commits with descriptive subjects such as
-   `fix: preserve overloaded component events` and explain the consumer impact.
+4. Run the checks above and explain the consumer impact in your pull request.
+
+## Commits
+
+Use focused Conventional Commits in English. Describe the completed change
+with a capitalized, past-tense subject such as
+`fix(component): Preserved overloaded component events`. Scopes are optional.
+Include the regression test with its fix and keep dependency changes together
+with their lockfile updates. For examples and breaking changes, see the
+[commit workflow](.agents/skills/commit-workflow/SKILL.md).
 
 ## CI draft
 
