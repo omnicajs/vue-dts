@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "target": "ES2022",
+    "paths": { "model-alias": ["./src/model"], "@/*": ["./src/*"] },
+    "types": []
+  },
+  "vueCompilerOptions": { "inferComponentDollarRefs": true },
+  "include": ["src"]
+}
